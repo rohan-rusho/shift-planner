@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weekly Shift Planner - Free Online Tool</title>
+<meta name="description" content="Build a simple weekly shift schedule for a small team.">
+<style>*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#fff1f2;color:#4c0519;margin:0;line-height:1.5;color-scheme:light}header{background:linear-gradient(135deg,#e11d48,#db2777);color:#ffffff;text-align:center;padding:36px 16px 28px;}header h1{margin:0 0 8px;font-size:28px}header p{margin:0;opacity:.92;max-width:560px;margin-left:auto;margin-right:auto}main{max-width:640px;margin:0 auto;padding:16px}.card{background:#ffffff;border:1px solid #fecdd3;border-radius:20px;padding:20px;box-shadow:0 1px 4px rgba(0,0,0,.08);margin-bottom:16px}.card h2{margin-top:0;font-size:20px}label{display:block;font-weight:600;margin:14px 0 4px}input[type=number],input[type=text],input[type=date],input[type=time],select,textarea{width:100%;padding:10px;border:1px solid #fda4af;border-radius:999px;font-size:16px;background:#ffffff;color:#4c0519}textarea{min-height:120px;resize:vertical}button{background:#e11d48;color:#ffffff;border:none;padding:12px 20px;border-radius:999px;font-size:16px;cursor:pointer;width:100%;margin-top:16px}button:hover{background:#be123c}button.secondary{background:#a8a29e;margin-top:8px}.result{margin-top:16px;background:#ffe4e6;border-left:4px solid #e11d48;padding:12px 16px;border-radius:999px}.result .row{display:flex;justify-content:space-between;gap:12px;padding:4px 0}.result .row b{text-align:right}.output{white-space:pre-wrap;word-break:break-word;background:#fff1f2;border:1px solid #fecdd3;border-radius:999px;padding:12px;margin-top:12px;min-height:48px}.muted{color:#9f1239;font-size:14px}table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}th,td{border:1px solid #fecdd3;padding:6px 8px;text-align:left}th{background:#ffe4e6}.grid9{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.grid9 button{margin-top:0}.big{font-size:28px;text-align:center;padding:16px 0}footer{text-align:center;color:#9f1239;font-size:14px;padding:24px 16px 32px}.swatch{height:60px;border-radius:999px;border:1px solid #fecdd3;margin-top:12px}.pill{display:inline-block;background:#ffe4e6;color:#9f1239;border-radius:999px;padding:2px 10px;font-size:13px;margin:2px}</style>
+</head>
+<body>
+<header><h1>Weekly Shift Planner</h1><p>Build a simple weekly shift schedule for a small team.</p></header>
+<main>
+<div class="card">
+<label for="names">Team members (comma separated)</label><input type="text" id="names" value="Aisha, Liam, Maya, Noah"><button id="goBtn" type="button">Build schedule</button><div id="output" class="output">Result will appear here.</div>
+</div>
+<div class="card"><h2>About this tool</h2><p>Build a simple weekly shift schedule for a small team.</p><p class="muted">Free tool. Works offline in your browser. No sign-up needed.</p></div>
+</main>
+<footer><p>Weekly Shift Planner - Built with plain HTML, CSS and JavaScript.</p></footer>
+<script>
+
+function parseD(s){ var p = String(s || '').split('-'); return new Date(+p[0], (+p[1] || 1) - 1, +p[2] || 1); }
+function pad(n){ return String(n).padStart(2, '0'); }
+function fmtDate(d){ return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+function weekdayName(d){ return ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][d.getDay()]; }
+function parseTime(s){ var p = String(s || '00:00').split(':'); return (+p[0] || 0) * 60 + (+p[1] || 0); }
+function fmtTime(mins){ mins = ((mins % 1440) + 1440) % 1440; return pad(Math.floor(mins / 60)) + ':' + pad(mins % 60); }
+
+function transform(names){ var team = (names || '').split(',').map(function (s) { return s.trim(); }).filter(Boolean); if (!team.length) return 'Enter at least one team member.'; var days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']; var out = team.map(function (p, i) { return p + ': ' + days[i % 7] + ' and ' + days[(i + 3) % 7]; }).join(' | '); return out; }
+function run(){ document.getElementById('output').textContent = transform(document.getElementById('names').value); }
+document.getElementById('goBtn').addEventListener('click', run);
+globalThis.__tool = { kind: 'date', subtype: "shift-planner", transform: (typeof transform === 'function' ? transform : undefined) };
+</script>
+</body>
+</html>
